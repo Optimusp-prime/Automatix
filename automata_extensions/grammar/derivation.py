@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Mapping
 
 from automata.base.exceptions import RejectionException
@@ -20,6 +20,50 @@ class DerivationStep:
 
     _forms: tuple[str, ...]
     _terminal_word: str
+    _rules: tuple[Production, ...] = field(default=(), repr=False, compare=False)
+
+    def to_dot(self) -> str:
+        """Return an ordered DOT tree with one leaf per terminal or epsilon.
+
+        Raises
+        ------
+        ValueError
+            If constructed manually without a production history.
+
+        Complexity
+        ----------
+        O(nodes + total label length) time and space.
+        """
+        from graphviz import Digraph, escape
+
+        if not self._rules:
+            raise ValueError("drawing requires the productions of a derivation")
+        tree = Digraph(graph_attr={"ordering": "out"})
+        tree.node("0", escape(self._rules[0][0]))
+        parent = "0"
+        index = 0
+        for _, terminals, continuation in self._rules:
+            for label in terminals or ("ε" if continuation is None else ""):
+                index += 1
+                tree.node(str(index), escape(label))
+                tree.edge(parent, str(index))
+            if continuation is not None:
+                index += 1
+                tree.node(str(index), escape(continuation))
+                tree.edge(parent, str(index))
+                parent = str(index)
+        return tree.source
+
+    def to_svg(self) -> bytes:
+        """Return SVG bytes for the derivation using the Graphviz executable.
+
+        Complexity
+        ----------
+        DOT construction plus Graphviz layout and SVG serialization.
+        """
+        from graphviz import Source
+
+        return Source(self.to_dot()).pipe(format="svg")
 
     def word(self) -> str:
         """Return the fully derived terminal word.
@@ -111,4 +155,8 @@ def _derive(
     for _, terminal_word, continuation in selected:
         prefix += terminal_word
         forms.append(prefix + (display(continuation) if continuation is not None else ""))
-    return DerivationStep(tuple(forms), target_word)
+    rules = tuple(
+        (display(head), terminals, display(tail) if tail is not None else None)
+        for head, terminals, tail in selected
+    )
+    return DerivationStep(tuple(forms), target_word, rules)

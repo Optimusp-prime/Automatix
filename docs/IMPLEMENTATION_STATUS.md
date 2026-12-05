@@ -3140,3 +3140,15 @@ nullable derivatives are accepting. No Thompson or subset conversion.
 Tests: `tests/regex/test_derivative_dfa.py` (32 new cases). Full suite: 1381 passed, 0 skipped. Strict typing: 121 production and test files passed.
 
 Verified on 2026-10-16 with automata-lib 9.2.0 / Python 3.11. The TD51 expressions match independent automata-lib and existing Thompson construction. States are immutable Regex derivatives, with complete reachable transitions and nullable final states. No intermediate NFA or subset construction is used. Prior feature statuses and user edits are retained. See [usage](DERIVATIVE_DFA.md) and [ADR-0029](decisions/ADR-0029-derivative-dfa-normal-forms.md).
+
+## Professor suggestions (§2.3 and §2.5) — comparison and display
+
+- `ExtendedDFA.separating_word(other)` returns a shortest distinguishing
+  word, including `""`, or `None` for equivalent DFAs over the same alphabet.
+  The inclusion mixin explores the symmetric difference breadth-first.
+- `grammar.derivation_tree(word).to_dot()` returns an ordered DOT tree.
+  `to_svg()` renders it as SVG bytes using Graphviz. Both exports use the
+  selected right-linear productions, including unit and epsilon rules.
+- `Regex.nullable()` tests membership of the empty word. `Regex.simplify()`
+  returns a normalized immutable expression preserving the input alphabet.
+- Targeted tests: `tests/test_pedagogical_tools.py`.

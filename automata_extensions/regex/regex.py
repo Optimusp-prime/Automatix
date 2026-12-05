@@ -158,6 +158,30 @@ class Regex:
             self, "_symbols", symbols if symbols is not None else frozenset(parser.literals)
         )
 
+    def nullable(self) -> bool:
+        """Return whether the expression accepts the empty word.
+
+        Complexity
+        ----------
+        O(n) time and O(h) stack space for n nodes and AST height h.
+        """
+        return _ast.nullable(self._root)
+
+    def simplify(self) -> Regex:
+        """Return an immutable normalized expression over the same alphabet.
+
+        Flatten unions and concatenations, order and deduplicate union
+        terms, and apply the existing empty-language, epsilon and star laws.
+
+        Complexity
+        ----------
+        O(n + C) time, where C covers repeated flattening, structural
+        hashing, comparison, sorting and rebuilding across all subtrees.
+        """
+        from automata_extensions.regex._derivative_dfa import _normalize
+
+        return self._from_ast(_normalize(self._root), self._symbols)
+
     def derivative(self, symbol: str) -> Regex:
         """Return the Brzozowski derivative by one character.
 
