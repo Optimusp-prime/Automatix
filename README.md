@@ -335,4 +335,4 @@ Automatix est construit sur **[automata-lib](https://github.com/caleb531/automat
 
 Le projet est distribué sous **licence MIT** : voir le fichier [`LICENSE`](LICENSE), qui reproduit aussi la notice de licence d’origine d’automata-lib.
 
-Projet réalisé dans le cadre de la licence informatique, sur un sujet proposé par M. Kany François.
+Projet réalisé par **Diallo Boubacar** dans le cadre de la licence informatique, sur un sujet proposé par M. Kany François.
