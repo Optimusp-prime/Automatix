@@ -16,7 +16,7 @@
 
 <br>
 
-[Documentation en ligne](https://optimusp-prime.github.io/Automatix/) &nbsp;·&nbsp; [Notebook de démonstration](notebooks/demonstration.ipynb) &nbsp;·&nbsp; [Exemples détaillés](docs/EXAMPLES.md) &nbsp;·&nbsp; [État des fonctionnalités](docs/IMPLEMENTATION_STATUS.md)
+[**Documentation de référence (PDF)**](https://github.com/Optimusp-prime/Automatix/releases/latest/download/Automatix-Documentation-de-reference.pdf) &nbsp;·&nbsp; [Documentation en ligne](https://optimusp-prime.github.io/Automatix/) &nbsp;·&nbsp; [Notebook de démonstration](notebooks/demonstration.ipynb) &nbsp;·&nbsp; [Exemples détaillés](docs/EXAMPLES.md) &nbsp;·&nbsp; [État des fonctionnalités](docs/IMPLEMENTATION_STATUS.md)
 
 </div>
 
@@ -301,6 +301,8 @@ Les algorithmes suivent les constructions classiques de la théorie des automate
 Ouvrage de référence général : J. E. Hopcroft, R. Motwani, J. D. Ullman, *Introduction to Automata Theory, Languages, and Computation*, 3ᵉ éd., Addison-Wesley, 2006.
 
 ## 7. Documentation et développement
+
+La **[documentation de référence en PDF](https://github.com/Optimusp-prime/Automatix/releases/latest/download/Automatix-Documentation-de-reference.pdf)** (155 pages, jointe à chaque [release](https://github.com/Optimusp-prime/Automatix/releases)) décrit chaque classe, méthode et commande avec un exemple exécutable, sa sortie réelle, son algorithme et son coût, et relie les 62 objectifs du sujet aux fiches correspondantes.
 
 La **[documentation en ligne](https://optimusp-prime.github.io/Automatix/)** rassemble l’introduction, les guides et les références du projet :
 
