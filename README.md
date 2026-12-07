@@ -2,7 +2,13 @@
 
 Bibliothèque Python pédagogique pour construire, analyser et transformer des automates finis.
 
-> **[▶ Voir la présentation vidéo d’Automatix sur YouTube](https://youtu.be/SbjEyUnAl_4)**
+<p align="center">
+  <a href="https://youtu.be/SbjEyUnAl_4">
+    <img src="https://i.ytimg.com/vi/SbjEyUnAl_4/maxresdefault.jpg" width="640" alt="Lire la présentation vidéo d’Automatix sur YouTube">
+  </a>
+  <br>
+  <a href="https://youtu.be/SbjEyUnAl_4"><strong>▶ Regarder la présentation sur YouTube</strong></a>
+</p>
 
 [Documentation](https://optimusp-prime.github.io/Automatix/) · [Exemples](docs/EXAMPLES.md) · [État des fonctionnalités](docs/IMPLEMENTATION_STATUS.md)
 
