@@ -7,7 +7,7 @@ vie, symbole après symbole.
 {: .intro }
 
 Automatix est un projet pédagogique réalisé dans le cadre d'un travail
-confié par **M. Kagny François, mon professeur**. Il relie les notions du
+confié par **M. Kany François, mon professeur**. Il relie les notions du
 cours de langages formels à des expériences concrètes : créer un automate,
 tester un mot, observer son exécution et comprendre le résultat.
 

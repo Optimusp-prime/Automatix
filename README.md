@@ -12,7 +12,7 @@ Bibliothèque Python pédagogique pour construire, analyser et transformer des a
 
 [Documentation](https://optimusp-prime.github.io/Automatix/) · [Exemples](docs/EXAMPLES.md) · [État des fonctionnalités](docs/IMPLEMENTATION_STATUS.md)
 
-Automatix est un projet académique confié par **M. Kagny François**. Il met en pratique les notions de théorie des automates et des langages formels en étendant [automata-lib](https://github.com/caleb531/automata), dans sa version **9.2.0**.
+Automatix est un projet académique confié par **M. Kany François**. Il met en pratique les notions de théorie des automates et des langages formels en étendant [automata-lib](https://github.com/caleb531/automata), dans sa version **9.2.0**.
 
 Le projet expose notamment `ExtendedDFA`, `ExtendedNFA` et `ExtendedGNFA`. Les transformations produisent de nouveaux automates sans modifier l’objet d’origine, afin de pouvoir comparer les résultats et enchaîner les opérations.
 
