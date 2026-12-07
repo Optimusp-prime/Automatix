@@ -64,7 +64,7 @@ Les automates sont **immuables** : une transformation (`trim()`, `minimize()`, `
 | Structures algébriques | quotients de Myhill–Nerode, automate des résiduels, morphismes, monoïde syntaxique |
 | Visualisation | export DOT, SVG, PNG, PDF, TikZ et LaTeX, animation HTML et vidéo MP4 de la lecture d’un mot |
 
-Les 62 objectifs du sujet sont implémentés et couverts par plus de 1 400 tests `pytest`. La disponibilité d’une méthode dépend du type d’automate : la minimisation n’existe que sur `ExtendedDFA`, la clôture ε que sur `ExtendedNFA`. Le [suivi d’implémentation](docs/IMPLEMENTATION_STATUS.md) relie chaque objectif à sa méthode, à sa classe et à ses tests.
+Les 62 objectifs du sujet sont implémentés et couverts par plus de 1 500 tests `pytest`. La disponibilité d’une méthode dépend du type d’automate : la minimisation n’existe que sur `ExtendedDFA`, la clôture ε que sur `ExtendedNFA`. Le [suivi d’implémentation](docs/IMPLEMENTATION_STATUS.md) relie chaque objectif à sa méthode, à sa classe et à ses tests.
 
 ## 3. Installation
 
@@ -312,13 +312,14 @@ La **[documentation en ligne](https://optimusp-prime.github.io/Automatix/)** ras
 - [Automates par dérivées de regex](docs/DERIVATIVE_DFA.md) : construction et limites ;
 - [Décisions d’architecture](docs/decisions/README.md) : choix de conception et de compatibilité.
 
-Un éditeur web expérimental de DFA (API FastAPI et interface React) est développé sur la branche [`codex/dfa-web-poc`](https://github.com/Optimusp-prime/Automatix/tree/codex/dfa-web-poc/web).
+Le dossier [`web/`](web/) contient un éditeur web expérimental de DFA (API FastAPI et interface React) : dessin, validation et conversions d’expressions régulières. Son installation et son lancement sont décrits dans [`web/README.md`](web/README.md).
 
 | Dossier | Contenu |
 | --- | --- |
 | `automata_extensions/` | code de l’extension (classes et mixins) |
 | `tests/` | tests `pytest` |
 | `notebooks/` | notebook de démonstration |
+| `web/` | éditeur web de DFA (FastAPI et React) |
 | `docs/` | suivi d’implémentation, décisions d’architecture, site MkDocs |
 
 Pour lancer les tests et consulter le site localement :
