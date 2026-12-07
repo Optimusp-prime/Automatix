@@ -1,0 +1,16 @@
+# Dépendances d'Automatix (identiques à pyproject.toml).
+# Installation : python -m pip install -r requirements.txt
+# puis, pour le paquet lui-même : python -m pip install -e .
+
+# Bibliothèque étendue, version figée.
+automata-lib==9.2.0
+# Construction des graphes à dessiner (le rendu exige aussi le logiciel Graphviz).
+graphviz>=0.21,<1
+# Images de l'export vidéo MP4.
+Pillow>=10,<13
+
+# --- Facultatif ---------------------------------------------------------
+# Tests :                         pytest
+# Site de documentation :         mkdocs>=1.6,<2
+# show_diagram() d'automata-lib : coloraide, pygraphviz
+# Notebook de démonstration :     jupyter
