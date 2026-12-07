@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from collections import deque
 from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
+    from automata.fa.fa import FAStateT
     from automata_extensions.fa.dfa import ExtendedDFA
 
 
@@ -91,3 +93,46 @@ class InclusionMixin:
         """
         left = cast("ExtendedDFA", self)
         return left.is_included_in(other) and other.is_included_in(left)
+
+    def separating_word(self, other: ExtendedDFA) -> str | None:
+        """Find a shortest word accepted by exactly one operand.
+
+        Parameters
+        ----------
+        other : ExtendedDFA
+            DFA over the same alphabet.
+
+        Returns
+        -------
+        str or None
+            A shortest witness (possibly the empty string), or None for
+            equivalent languages. Ties may return any shortest witness.
+
+        Raises
+        ------
+        SymbolMismatchError
+            If the alphabets differ.
+
+        Complexity
+        ----------
+        O(R * (1 + |Σ|)) expected time and space for the reachable
+        symmetric-difference product with R states, including its BFS.
+        """
+        left = cast("ExtendedDFA", self)
+        difference = left.symmetric_difference(other, minify=False)
+        start = difference.initial_state
+        pending = deque([start])
+        parents: dict[FAStateT, tuple[FAStateT, str] | None] = {start: None}
+        while pending:
+            state = pending.popleft()
+            if state in difference.final_states:
+                letters = []
+                while (step := parents[state]) is not None:
+                    state, symbol = step
+                    letters.append(symbol)
+                return "".join(reversed(letters))
+            for symbol, target in difference.transitions.get(state, {}).items():
+                if target not in parents:
+                    parents[target] = (state, symbol)
+                    pending.append(target)
+        return None
