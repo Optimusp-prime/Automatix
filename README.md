@@ -16,7 +16,7 @@
 
 <br>
 
-[**Documentation de référence (PDF)**](https://github.com/Optimusp-prime/Automatix/releases/latest/download/Automatix-Documentation-de-reference.pdf) &nbsp;·&nbsp; [Documentation en ligne](https://optimusp-prime.github.io/Automatix/) &nbsp;·&nbsp; [Notebook de démonstration](notebooks/demonstration.ipynb) &nbsp;·&nbsp; [Exemples détaillés](docs/EXAMPLES.md) &nbsp;·&nbsp; [État des fonctionnalités](docs/IMPLEMENTATION_STATUS.md)
+[**Vidéo de présentation**](https://github.com/Optimusp-prime/Automatix/releases/latest/download/DIALLO_Boubacar.mp4) &nbsp;·&nbsp; [**Documentation de référence (PDF)**](https://github.com/Optimusp-prime/Automatix/releases/latest/download/Automatix-Documentation-de-reference.pdf) &nbsp;·&nbsp; [Documentation en ligne](https://optimusp-prime.github.io/Automatix/) &nbsp;·&nbsp; [Notebook de démonstration](notebooks/demonstration.ipynb) &nbsp;·&nbsp; [Exemples détaillés](docs/EXAMPLES.md) &nbsp;·&nbsp; [État des fonctionnalités](docs/IMPLEMENTATION_STATUS.md)
 
 </div>
 
@@ -303,6 +303,8 @@ Ouvrage de référence général : J. E. Hopcroft, R. Motwani, J. D. Ullman, *In
 ## 7. Documentation et développement
 
 La **[documentation de référence en PDF](https://github.com/Optimusp-prime/Automatix/releases/latest/download/Automatix-Documentation-de-reference.pdf)** (155 pages, jointe à chaque [release](https://github.com/Optimusp-prime/Automatix/releases)) décrit chaque classe, méthode et commande avec un exemple exécutable, sa sortie réelle, son algorithme et son coût, et relie les 62 objectifs du sujet aux fiches correspondantes.
+
+La **[vidéo de présentation](https://github.com/Optimusp-prime/Automatix/releases/latest/download/DIALLO_Boubacar.mp4)** (44 minutes, MP4, 176 Mo) présente le contexte du projet, démontre les fonctionnalités en les exécutant et commente les résultats ; une copie du fichier est jointe à la [release](https://github.com/Optimusp-prime/Automatix/releases/latest).
 
 La **[documentation en ligne](https://optimusp-prime.github.io/Automatix/)** rassemble l’introduction, les guides et les références du projet :
 
